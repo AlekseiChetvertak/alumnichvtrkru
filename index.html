@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumni Club — chvrtk.ru</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+        }
+
+        body {
+        height: 100vh;
+        overflow: hidden;
+        background: radial-gradient(circle at 30% 30%, #000 0%, #0b0b0b 40%, #141414 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        color: white;
+        }
+
+        /* Абстрактные фигуры */
+        .shape {
+        position: absolute;
+        filter: blur(80px);
+        opacity: 0.4;
+        border-radius: 50%;
+        animation: float 20s infinite ease-in-out;
+        }
+        .shape:nth-child(1) {
+        width: 500px; height: 500px;
+        background: #0047FF;
+        top: 5%; left: 10%;
+        animation-delay: 0s;
+        }
+        .shape:nth-child(2) {
+        width: 400px; height: 400px;
+        background: #3A3A3A;
+        bottom: 10%; right: 5%;
+        animation-delay: 5s;
+        }
+        .shape:nth-child(3) {
+        width: 300px; height: 300px;
+        background: #0085FF;
+        top: 60%; left: 30%;
+        animation-delay: 2s;
+        }
+
+        @keyframes float {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-40px) scale(1.1); }
+        }
+
+        /* Стеклянный блок */
+        .glass {
+        backdrop-filter: blur(25px) saturate(180%);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 60px 80px;
+        text-align: center;
+        max-width: 600px;
+        z-index: 10;
+        box-shadow: 0 0 40px rgba(0,0,0,0.4);
+        }
+
+        .glass h1 {
+        font-size: 2.4rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+        }
+
+        .glass p {
+        font-size: 1rem;
+        opacity: 0.85;
+        margin-bottom: 30px;
+        line-height: 1.6;
+        }
+
+        .btn {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 14px 32px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        }
+        .btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.05);
+        }
+
+        footer {
+        position: absolute;
+        bottom: 20px;
+        font-size: 0.9rem;
+        opacity: 0.5;
+        }
+
+        /* Конфетти */
+        .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: hsl(var(--hue), 70%, 60%);
+        top: 50%;
+        left: 50%;
+        opacity: 0.9;
+        animation: fall 2s ease-out forwards;
+        }
+
+        @keyframes fall {
+        to {
+            transform: translate(var(--x), var(--y)) rotate(720deg);
+            opacity: 0;
+        }
+        }
+    </style>
+    </head>
+    <body>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+
+    <div class="glass" id="glass">
+        <h1>Alumni Club</h1>
+        <p>Закрытый клуб выпускников <strong>Chvrtk</strong>.  
+        Здесь собираются преподаватели, студенты и партнёры,  
+        чтобы делиться опытом, находить новых коллег  
+        и развивать международное коммьюнити.</p>
+        <button class="btn" id="confettiBtn">🎉 Coming Soon</button>
+        <br><br>
+        <a href="https://chvrtk.ru" style="color:#6faaff; text-decoration:none;">← Вернуться на главную</a>
+    </div>
+
+    <footer>© 2025 Chvrtk — Alumni Club</footer>
+
+    <script>
+        const btn = document.getElementById('confettiBtn');
+        btn.addEventListener('click', () => {
+        for (let i = 0; i < 60; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.setProperty('--hue', Math.random() * 360);
+            confetti.style.setProperty('--x', `${(Math.random() - 0.5) * 600}px`);
+            confetti.style.setProperty('--y', `${(Math.random() - 0.5) * 800}px`);
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 2000);
+        }
+        });
+    </script>
+    </body>
+    </html>
